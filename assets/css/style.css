@@ -1,0 +1,113 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+}
+
+/* Main Container */
+
+.container {
+    padding-top: 20px;
+    padding-bottom: 30px;
+}
+
+/* Cards */
+
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    color: white;
+    padding: 15px;
+}
+
+.card-header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+/* Labels */
+
+label {
+    font-weight: 600;
+    color: #333;
+}
+
+/* Inputs */
+
+.form-control:focus {
+    box-shadow: none;
+    border-color: #007bff;
+}
+
+/* Gender */
+
+input[type="radio"] {
+    margin-right: 5px;
+}
+
+.col-md-9 > div label {
+    cursor: pointer;
+}
+
+/* Table */
+
+.table {
+    margin-bottom: 0;
+}
+
+.table th {
+    text-align: center;
+    background-color: #343a40;
+    color: white;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.table td:first-child,
+.table th:first-child {
+    text-align: center;
+}
+
+/* Action Buttons */
+
+.table td button:hover {
+    opacity: 0.8;
+}
+
+small {
+    color: #777;
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+
+    .col-md-8 {
+        width: 100%;
+    }
+
+    .table {
+        font-size: 14px;
+    }
+
+    .table td,
+    .table th {
+        padding: 8px;
+    }
+
+}
