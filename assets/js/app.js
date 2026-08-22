@@ -2,9 +2,6 @@ const cl = console.log;
 
 const form = document.getElementById("form");
 const stdContainer = document.getElementById("stdContainer");
-const maleControl = document.getElementById("male");
-const femaleControl = document.getElementById("female");
-const otherControl = document.getElementById("other");
 const fnameControl = document.getElementById("fname");
 const lnameControl = document.getElementById("lname");
 const ageControl = document.getElementById("age");
@@ -160,17 +157,45 @@ function onUpdateClick(event) {
   let getIndex = stdArr.findIndex((ele) => ele.id === updateId);
 
   if (getIndex === -1) return;
+
+  let fname = fnameControl.value.trim();
+  let lname = lnameControl.value.trim();
+  let age = ageControl.value.trim();
+  let gender = document.querySelector(`input[name="gender"]:checked`);
+  let contact = contactControl.value.trim();
+  let email = emailControl.value.trim();
+  let city = cityControl.value.trim();
+
+  if (
+    fname === "" ||
+    lname === "" ||
+    age === "" ||
+    !gender ||
+    contact === "" ||
+    email === "" ||
+    city === ""
+  ) {
+    Swal.fire({
+      title: "Required!",
+      text: "Please fill all the fields.",
+      icon: "warning",
+      timer: 1500,
+    });
+
+    return;
+  }
+
   updateBtn.removeAttribute("data-edit-id");
 
   let updatedObj = {
     id: updateId,
-    fname: fnameControl.value.trim(),
-    lname: lnameControl.value.trim(),
-    age: ageControl.value.trim(),
-    gender: document.querySelector(`input[name="gender"]:checked`).value,
-    contact: contactControl.value.trim(),
-    email: emailControl.value.trim(),
-    city: cityControl.value.trim(),
+    fname: fname,
+    lname: lname,
+    age: age,
+    gender: gender.value,
+    contact: contact,
+    email: email,
+    city: city,
   };
 
   stdArr[getIndex] = updatedObj;
@@ -183,7 +208,6 @@ function onUpdateClick(event) {
 
   let td = [...document.getElementById(updateId).children];
 
-  cl(td[1]);
   td[1].querySelector("strong").innerText =
     `${updatedObj.fname} ${updatedObj.lname}`;
   td[1].querySelector("small").innerText = updatedObj.email;
@@ -233,18 +257,46 @@ function removeStd(ele) {
 function onStdAdd(event) {
   event.preventDefault();
 
+  let fname = fnameControl.value.trim();
+  let lname = lnameControl.value.trim();
+  let age = ageControl.value.trim();
+  let gender = document.querySelector(`input[name="gender"]:checked`);
+  let contact = contactControl.value.trim();
+  let email = emailControl.value.trim();
+  let city = cityControl.value.trim();
+
+  if (
+    fname === "" ||
+    lname === "" ||
+    age === "" ||
+    !gender ||
+    contact === "" ||
+    email === "" ||
+    city === ""
+  ) {
+    Swal.fire({
+      title: "Required!",
+      text: "Please fill all the fields.",
+      icon: "warning",
+      timer: 1500,
+    });
+
+    return;
+  }
+
   let newStdObj = {
     id: Date.now(),
-    fname: fnameControl.value.trim(),
-    lname: lnameControl.value.trim(),
-    age: ageControl.value.trim(),
-    gender: document.querySelector(`input[name="gender"]:checked`).value,
-    contact: contactControl.value.trim(),
-    email: emailControl.value.trim(),
-    city: cityControl.value.trim(),
+    fname: fname,
+    lname: lname,
+    age: age,
+    gender: gender.value,
+    contact: contact,
+    email: email,
+    city: city,
   };
 
   stdArr.push(newStdObj);
+
   Swal.fire({
     title: "Created!",
     text: "Student created successfully.",
